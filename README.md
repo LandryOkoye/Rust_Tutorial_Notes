@@ -252,3 +252,109 @@ Read more:  [Learn more](https://doc.rust-lang.org/book/ch03-02-data-types.html)
     
 
 ```
+
+### **Date: [2026-07-08]**
+- **Topic**: *** Custom Types ***
+- **What I Learned**:
+  - **Structures(struct):** There are three types of structs that can be created with the **struct** keyword; Tuple struct(objects in OOP), Classic C struct, and Unit struct(struct without fields);
+
+
+- **Code Examples**:
+
+```rust
+// struct ---------
+
+#[derive(Debug)] // this helps print value of custom types to the console/terminal
+struct Human { // notice the camel casing on the struct name, that's the naming case
+  name: String,
+  age: u64,
+  height: u32
+}
+
+// tuple struct (basically a tuple)
+struct Car (i32, u64, u8);
+
+// unit tuple
+struct Animal;
+
+// structs can also be reused as a variable in another struct
+
+
+
+// An attribute to hide warnings for unused code.
+#![allow(dead_code)]
+
+#[derive(Debug)]
+struct Person {
+  name: String,
+  age: u8,
+}
+
+// A unit struct
+struct Unit;
+
+// A tuple struct
+struct Pair(i32, f32);
+
+// A struct with two fields
+struct Point {
+  x: f32,
+  y: f32,
+}
+
+// Structs can be reused as fields of another struct
+struct Rectangle {
+  // A rectangle can be specified by where the top left and bottom right
+  // corners are in space.
+  top_left: Point,
+  bottom_right: Point,
+}
+
+fn main() {
+  // Create struct with field init shorthand
+  let name = String::from("Peter");
+  let age = 27;
+  let peter = Person { name, age };
+
+  // Print debug struct
+  println!("{:?}", peter);
+
+  // Instantiate a `Point`
+  let point: Point = Point { x: 5.2, y: 0.4 };
+  let another_point: Point = Point { x: 10.3, y: 0.2 };
+
+  // Access the fields of the point
+  println!("point coordinates: ({}, {})", point.x, point.y);
+
+  // Make a new point by using struct update syntax to use the fields of our
+  // other one
+  let bottom_right = Point { x: 10.3, ..another_point };
+
+  // `bottom_right.y` will be the same as `another_point.y` because we used that field
+  // from `another_point`
+  println!("second point: ({}, {})", bottom_right.x, bottom_right.y);
+
+  // Destructure the point using a `let` binding
+  let Point { x: left_edge, y: top_edge } = point;
+
+  let _rectangle = Rectangle {
+    // struct instantiation is an expression too
+    top_left: Point { x: left_edge, y: top_edge },
+    bottom_right: bottom_right,
+  };
+
+  // Instantiate a unit struct
+  let _unit = Unit;
+
+  // Instantiate a tuple struct
+  let pair = Pair(1, 0.1);
+
+  // Access the fields of a tuple struct
+  println!("pair contains {:?} and {:?}", pair.0, pair.1);
+
+  // Destructure a tuple struct
+  let Pair(integer, decimal) = pair;
+
+  println!("pair contains {:?} and {:?}", integer, decimal);
+}
+```
