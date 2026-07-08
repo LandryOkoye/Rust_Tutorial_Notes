@@ -194,8 +194,12 @@ Read more:  [Learn more](https://doc.rust-lang.org/book/ch03-02-data-types.html)
         get_orders();
     }
 
-    fn place_order(order_id: u64) -> i32{
+    fn place_order(order_id: u64) -> i32 {
         // code implementation
+    }
+
+    fn add_cart(product: u64) -> String {
+      // code implementation
     }
 
     fn get_orders() -> Result<>{
@@ -205,8 +209,8 @@ Read more:  [Learn more](https://doc.rust-lang.org/book/ch03-02-data-types.html)
 ```
 - **Topic**: *** Ownership ***
 - **What I Learned**: 
-    - Rust does not have a garbage collector so less memory. Because of that Data only live once and to make use of them you have to make reference to them instead(borrow).
-
+    - For short, Rust does not have a garbage collector so less memory. Because of that Data only live once and to make use of them you have to make reference to them instead(borrow).
+    - Because of this, variables can only make reference to the owners of a data. When they do that they don't take ownership of the variable.
 
 - **Code Examples**: 
 
@@ -216,11 +220,35 @@ Read more:  [Learn more](https://doc.rust-lang.org/book/ch03-02-data-types.html)
         let name = "landry"; // owner
 
         let p = people(&name); // borrowing 
-        
+              
     }
-
-    fn people(x: String){
+    
+    fn people(x: &String){
         // code\
         println!("{}", x)
     }
+        
+    fn main(){
+
+      // The imutablity law applies the same even when using reference.
+      //e.g 
+      
+      let s = String::from("Hey there.");
+      let mut sa = String::from("How are you");
+      
+      method(s); // This will crash the program.
+      method(&sa); // this works better.
+      
+      fn method (something: &String, ans: &mut String) {
+        // If the variable is not mutable, you cannot alter it.
+        something.push_str("What's up man");
+        ans.push_str("doing");
+        
+        
+        // N.B: you cannot have multiple reference to a mutable value in a scope.
+      }
+    }
+    
+    
+
 ```
