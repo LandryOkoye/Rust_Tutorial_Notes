@@ -394,6 +394,33 @@ fn inspect(event: WebEvent) {
     WebEvent::Click { x, y } => {
       println!("clicked at x={}, y={}.", x, y);
     },
+       
+  }
+
+  // There are optional enums(they can be used to match results when a value is empty and when its not; like the Nullbable annotation in Java)
+  // For example we can return response or perform actions for both when a value is present and when its not using pattern matching.
+
+  // fn check(x: Option) -> Option {
+  //   match x {
+  //         Some(),
+  //         None
+  //     }
+  // }
+
+
+  let some_var = Some(i32);
+  match some_var {
+    Some() => {
+      // Todo code
+    }
+    None => {
+      // Todo code implementation
+    }
+    
+    // Use this when you care just for just one value and want to handle the rest of options as None or one program.
+    // _ () => {
+    //     
+    // }
   }
 }
 
