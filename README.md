@@ -274,7 +274,7 @@ struct Human { // notice the camel casing on the struct name, that's the naming 
 // tuple struct (basically a tuple)
 struct Car (i32, u64, u8);
 
-// unit tuple
+// unit struct
 struct Animal;
 
 // structs can also be reused as a variable in another struct
@@ -504,5 +504,80 @@ fn main() {
     println!("z is {:?}", z);
 } 
 ```
+### **Date: [2026-07-15]**
+- **Topic**: ***Modules, Packages, Crates***
+- **What I Learned**:
+  - Functions and Modules are made private and non-accessible by other files until explicitly defined with the 'pub' keyword.
 
+- **Code Examples**:
 
+```rust
+pub fn main(){
+  pub mod Animal; // This looks like a way to import a module into a file
+  
+}
+```
+
+### **Date: [2026-07-20]**
+- **Topic:** ***Collections***
+- **What I Learned**:
+  - Collections allow you to store multiple values but onlike arrays and tuples collections values are allocated on the heap and not the stack
+  
+- **Code Example:**
+```rust
+use std::collections::HashMap;
+
+pub fn main(){
+  // ********* Vectors :
+  // They can hold any kind of value and they also grow in size(it can contain a large amount of value)
+  let mut v: Vec<i32> = Vec::new(); // This creates an empty vector that takes in values of type i32
+  v.push(2);
+  v.push(9); // adds value to the vector.
+  let v2 = vec![2, 33, 44, 6, 9, 17, 41, 22]; // You can use this macro to  add values to vectors when creating them.
+  // getting values using indexs
+  let v3 = &v2[2]; // This gets the 3rd index value from the vectore v2. Cons(when an invalid index is passed it crashes the program at runtime, not compile time).
+  // getting values using the get method
+  v2.get(2); // Because the get method implements the Option enum(Some/None) we can have a match implementation for when a value is available and when its not.
+  match v2.get(4){
+    Some(som) => println!("The element on that index is {}", som),
+    None => println!("Theres not element on that index")
+  }
+  // Iterating over vectors
+  for 1 in &mut v2{
+    *i += 50; // Because we iterate over a mut reference we cant make and remove values to the variable.
+    println!("Arghhhhh");
+  }
+  
+  // we can pass in enum variants/types as vectors elements/values
+  
+  enum Person {
+    Name(String),
+    Age(i32),
+    Height(f64)
+  }
+  
+  let landry = vec![
+    Person::Name(String::from("landry"))
+    Person::Age(32),
+    Person::Height(54.5)
+  ];
+  
+  
+  // ***************** HashMap ****
+  // They are used to store elements as key value pairs. To make use of the hashmap you must first 'import' it from the standard library.
+  
+  let colour = String::new();
+  let code = String::new();
+  
+  let mut wed = HashMap::new(); // creates a new hashmap 
+  wed.insert(String::from("name"), String::from("landry")); // inserts into a hashmap.
+  wed.insert(String::from(Age), 22);
+  
+  // getting a value from a hashmap
+  let val = wed.get(String::from("landry")); // this just finds the key
+  
+  for (key, value) in &wed{ // iterate through a hashmap
+    // code implementation
+  }
+}
+```
